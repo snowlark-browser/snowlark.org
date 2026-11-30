@@ -293,8 +293,9 @@
 
   <h3>Recent work</h3>
   <ul>
+    <li>3D transforms: <code>perspective</code> and <code>preserve-3d</code> render in depth, nearer faces drawn over farther ones, and View Transitions keep running while their animations do.</li>
     <li>Grid: subgrids inside grid lanes, <code>auto-fit</code> in grid lanes, and a crash fixed for subgrids whose <code>grid-template-areas</code> are wider than their span.</li>
-    <li>Crash fix:a tab no longer crashes on pages whose web components use <code>:host-context()</code> after a component is removed (scrolling some Reddit posts).</li>
+    <li>Crash fix: a tab no longer crashes on pages whose web components use <code>:host-context()</code> after a component is removed (scrolling some Reddit posts).</li>
     <li>Grid: <code>repeat(auto-fill, ...)</code> and <code>repeat(auto-fit, ...)</code> take intrinsic track sizes such as <code>auto</code> and <code>min-content</code> in grid lanes, and every grid counts its repetitions with the specification's 1px floor per track.</li>
     <li>Web Audio:<code>createScriptProcessor()</code> lets a page generate its own sound, so games built with Emscripten's SDL2, such as Space Cadet Pinball, start and play.</li>
     <li>Security: a module worker's imports are checked against the Content Security Policy of the page that made it, and its script is fetched with the <code>credentials</code> option it was given.</li>
