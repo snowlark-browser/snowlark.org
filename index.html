@@ -298,53 +298,6 @@
     <li>CSS Text: <code>text-transform</code> follows the full Unicode case rules, with <code>full-width</code>, <code>full-size-kana</code> and <code>math-auto</code>.</li>
     <li>Crash fix: a tab no longer crashes when a page passes a console method straight to a timer (seen on adobe.com).</li>
     <li>Anchor positioning: popups and tooltips placed with CSS anchors now follow their anchor when it scrolls.</li>
-    <li>3D transforms: <code>perspective</code> and <code>preserve-3d</code> render in depth, nearer faces drawn over farther ones, and View Transitions keep running while their animations do.</li>
-    <li>Grid: subgrids inside grid lanes, <code>auto-fit</code> in grid lanes, and a crash fixed for subgrids whose <code>grid-template-areas</code> are wider than their span.</li>
-    <li>Crash fix: a tab no longer crashes on pages whose web components use <code>:host-context()</code> after a component is removed (scrolling some Reddit posts).</li>
-    <li>Grid: <code>repeat(auto-fill, ...)</code> and <code>repeat(auto-fit, ...)</code> take intrinsic track sizes such as <code>auto</code> and <code>min-content</code> in grid lanes, and every grid counts its repetitions with the specification's 1px floor per track.</li>
-    <li>Web Audio:<code>createScriptProcessor()</code> lets a page generate its own sound, so games built with Emscripten's SDL2, such as Space Cadet Pinball, start and play.</li>
-    <li>Security: a module worker's imports are checked against the Content Security Policy of the page that made it, and its script is fetched with the <code>credentials</code> option it was given.</li>
-    <li>Grid: intrinsic widths under size containment and percentage <code>min-width</code> in auto-repeated tracks are fixed, in grid lanes and regular grids alike.</li>
-    <li>Anchor positioning: <code>@position-try</code> rules are exposed to script (<code>CSSPositionTryRule</code>), and <code>anchor-scope</code> limits which anchors an element can find.</li>
-    <li>Grid: grid lanes layout (<code>display: grid-lanes</code>, from CSS Grid Level 3) packs items into columns or rows without gaps, the layout often called masonry.</li>
-    <li>Masking: <code>mask-image: url(#id)</code> can name an SVG <code>&lt;mask&gt;</code> to mask any element, and <code>mask-clip</code> and <code>mask-origin</code> take the SVG boxes and <code>no-clip</code>.</li>
-    <li>Security: module workers follow the Content Security Policy their own script was served with, and <code>import()</code> in a worker is checked as a script of that worker.</li>
-    <li>Editing: AltGr no longer runs Ctrl shortcuts (AltGr+V pasted, AltGr+B made text bold), Enter can be cancelled from its <code>keypress</code>, Page Up and Page Down move the caret and keep it in view, and Backspace removes a non-editable part of an editor.</li>
-    <li>Editing: Space typed in a rich-text editor, such as a site's comment box, no longer scrolls the page.</li>
-    <li>Animations: animations made from script with <code>element.animate()</code> now run on <code>::before</code> and <code>::after</code> too.</li>
-    <li>Selectors: <code>:host-context()</code>, <code>:host:has()</code> looking into the shadow tree, <code>:-webkit-any()</code>, <code>:lang()</code> and <code>:dir()</code> after <code>::part()</code>, hover and focus that stop at dialogs and popovers in the top layer, and <code>:active</code> set before a page's press listeners run.</li>
-    <li>Block layout: <code>aspect-ratio</code> on ordinary and absolutely positioned boxes, margin collapsing for boxes with an automatic height, and percentage heights inside boxes sized to their content.</li>
-    <li>Canvas: <code>roundRect()</code>, shadows of shapes drawn partly outside the canvas, and canvas text whose <code>font</code> is read as CSS, with the other text settings kept as drawing state.</li>
-    <li>Floats and clearance follow CSS 2 more closely: text and blocks beside floats, and cleared blocks below them, are placed as the specification describes.</li>
-    <li>Layout: empty grid tracks are sized as the grid algorithm says (Spotify's top banner), <code>lh</code> and <code>rlh</code> units under <code>line-height: normal</code>, and vertical flex and grid containers nested in flex or grid are no longer mirrored.</li>
-    <li>Text decoration: <code>text-decoration-thickness</code>, <code>text-underline-offset</code> and <code>text-underline-position</code>, and dotted, dashed and wavy underlines.</li>
-    <li>Form controls follow CSS UI 4: meters, progress bars, colour and button inputs and drop-down selects switch to plain styling when a page sets their border or background, and the text caret takes <code>caret-shape</code> and <code>caret-color</code>.</li>
-    <li>Variable web fonts: weight, width, slant and optical size axes, and <code>font-variation-settings</code>; synthetic bold and italic follow <code>font-synthesis</code>.</li>
-    <li>WebGL on Windows runs in a GPU process of its own: a WebGL page's process uses about a quarter less memory and gets its context in a millisecond.</li>
-    <li>Clicks find the right element in more places: rounded corners, the edges of transformed elements, and pseudo-elements and SVG shapes in <code>elementsFromPoint()</code>.</li>
-    <li>Canvas animations that redraw every frame show every frame in the window, instead of stalling for up to a second at a time.</li>
-    <li>Canvas colours accept every CSS colour form (<code>rgb(255 0 0 / .5)</code>, <code>oklch()</code>, <code>color-mix()</code> and the rest), in fills, strokes, shadows and gradients.</li>
-    <li>Shared workers (<code>SharedWorker</code>): a page's scripts can run one worker together and talk to it through ports.</li>
-    <li>Clicks on cards whose whole area is a link (a link's <code>::before</code> or <code>::after</code> stretched over the card, as on many news sites) now follow the link.</li>
-    <li>Scrolling: long pages scrolled quickly show far fewer blank rows, since parts of the page already drawn are reused as new parts come into view.</li>
-    <li>Flex layout: images and videos with an aspect ratio in flex rows keep their width (thumbnails on news sites such as The Verge no longer collapse), and <code>align-content</code> on ordinary blocks.</li>
-    <li>WebGL pages recover when the graphics driver or the GPU process restarts: their contexts are lost and restored as the specification describes, instead of staying blank.</li>
-    <li>Responsive images pick a new source when the window is resized, moved to a screen of another density or switched between light and dark; custom cursor images and list bullet images load.</li>
-    <li>Links and images can be dragged out of a page: a link to the desktop makes a shortcut, into a text editor gives its address; an image to a folder saves the original file (a JPEG stays a JPEG). Pages' own drag and drop keeps working.</li>
-    <li>Fixes found by comparing about 700 popular pages with Chrome: Stripe's cards now have their height, hero animations on jhey.dev and gsap.com appear, and pages that waited on images handed to workers or on computed transforms show their content.</li>
-    <li>Pages with stacked blur layers (<code>backdrop-filter</code>) no longer use gigabytes of memory, and scroll smoothly.</li>
-    <li>The Cache API: <code>caches</code>, <code>CacheStorage</code> and <code>Cache</code>, the first part of service workers.</li>
-    <li>Google Maps draws its map and its satellite view with WebGL, and both zoom smoothly with the mouse wheel.</li>
-    <li>Fade-in animations that stayed invisible on pages with web fonts now play (a fix to a regression of 22 November).</li>
-    <li>WebGL 2, on OpenGL ES 3.0 through ANGLE, on pages, in <code>OffscreenCanvas</code> and in workers, with 32 extensions in WebGL 1 and 28 in WebGL 2.</li>
-    <li>CSS Shapes: text wraps along circles, polygons, images and gradients set with <code>shape-outside</code>.</li>
-    <li>CSS anchor positioning: tooltips, menus and popovers placed next to the element they belong to.</li>
-    <li>CSS Typed OM: <code>computedStyleMap()</code>, <code>attributeStyleMap</code> and <code>CSS.px()</code> and its family.</li>
-    <li>Rich text editing: joining blocks, deleting lines and white space behave as in other browsers, so editors keep their text and spacing.</li>
-    <li>A newer version of Stylo, the style engine, with more CSS supported.</li>
-    <li>WebAssembly modules compile without waiting for unrelated page work, and compile while they download.</li>
-    <li>AVIF images with transparency, high bit depths and animation.</li>
-    <li>The URL Pattern API, and the AES-OCB, ChaCha20-Poly1305 and SHA-3 algorithms in Web Cryptography.</li>
   </ul>
 </section>
 
