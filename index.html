@@ -239,7 +239,7 @@
     <div class="card">
       <div class="muted small">Web Platform Tests, of the subtests Chrome passes</div>
       <div class="big">90%</div>
-      <div class="small muted">973,473 of the 1,084,620 subtests Chrome 156 passes on wpt.fyi, up from 77% on 24 November. The whole suite, 2 December 2026: 971,739 of 1,084,023 testharness subtests (89.6%) in 91,197 files, and 20,749 of 28,527 reftests (72.7%).</div>
+      <div class="small muted">973,862 of the 1,084,620 subtests Chrome 156 passes on wpt.fyi, up from 77% on 24 November. The whole suite, 3 December 2026: 972,205 of 1,084,022 testharness subtests (89.7%) in 91,197 files, and 20,747 of 28,527 reftests (72.7%).</div>
     </div>
     <div class="card">
       <div class="muted small">Speedometer 3.1, headless</div>
@@ -257,7 +257,7 @@
   </div>
 
   <h3>Web Platform Tests by area</h3>
-  <p class="small muted">Subtests per area, reftests counted one each, from the run of 2 December 2026.</p>
+  <p class="small muted">Subtests per area, reftests counted one each, from the run of 3 December 2026.</p>
   <table>
     <thead><tr><th>Area</th><th class="num">Passing</th><th class="num">Subtests</th><th class="num">Share</th></tr></thead>
     <tbody>
@@ -275,16 +275,16 @@
       <tr><td>Editing</td><td class="num">113,004</td><td class="num">116,624</td><td class="num">96.9%</td></tr>
       <tr><td>CSS Fonts</td><td class="num">8,731</td><td class="num">9,040</td><td class="num">96.6%</td></tr>
       <tr><td>Streams</td><td class="num">2,804</td><td class="num">2,916</td><td class="num">96.2%</td></tr>
+      <tr><td>CSS Flexbox</td><td class="num">5,498</td><td class="num">5,767</td><td class="num">95.3%</td></tr>
       <tr><td>CSS Anchor Positioning</td><td class="num">13,203</td><td class="num">13,890</td><td class="num">95.1%</td></tr>
       <tr><td>CSS Backgrounds</td><td class="num">6,609</td><td class="num">6,965</td><td class="num">94.9%</td></tr>
       <tr><td>CSS Typed OM</td><td class="num">12,247</td><td class="num">13,082</td><td class="num">93.6%</td></tr>
-      <tr><td>CSS Sizing</td><td class="num">6,446</td><td class="num">6,911</td><td class="num">93.3%</td></tr>
-      <tr><td>CSS Flexbox</td><td class="num">5,370</td><td class="num">5,767</td><td class="num">93.1%</td></tr>
+      <tr><td>CSS Sizing</td><td class="num">6,448</td><td class="num">6,911</td><td class="num">93.3%</td></tr>
       <tr><td>CSS Selectors</td><td class="num">5,897</td><td class="num">6,385</td><td class="num">92.4%</td></tr>
       <tr><td>Web Audio</td><td class="num">5,249</td><td class="num">5,744</td><td class="num">91.4%</td></tr>
-      <tr><td>HTML</td><td class="num">141,457</td><td class="num">155,258</td><td class="num">91.1%</td></tr>
+      <tr><td>HTML</td><td class="num">141,465</td><td class="num">155,258</td><td class="num">91.1%</td></tr>
       <tr><td>CSS Grid</td><td class="num">15,147</td><td class="num">17,527</td><td class="num">86.4%</td></tr>
-      <tr><td>Fetch</td><td class="num">7,873</td><td class="num">9,223</td><td class="num">85.4%</td></tr>
+      <tr><td>Fetch</td><td class="num">7,895</td><td class="num">9,243</td><td class="num">85.4%</td></tr>
       <tr><td>Web Cryptography</td><td class="num">54,307</td><td class="num">70,751</td><td class="num">76.8%</td></tr>
       <tr><td>CSS Masking</td><td class="num">4,951</td><td class="num">6,893</td><td class="num">71.8%</td></tr>
       <tr><td>CSS Values</td><td class="num">7,435</td><td class="num">10,500</td><td class="num">70.8%</td></tr>
@@ -293,7 +293,7 @@
 
   <h3>Recent work</h3>
   <ul>
-    <li>Flexbox: <code>flex-wrap: wrap-reverse</code> lines in a scrolling container start at the right edge, and a column flex container that wraps is as wide as all its columns.</li>
+    <li>Flexbox: <code>flex-wrap: wrap-reverse</code> lines in a scrolling container start at the right edge, a column flex container that wraps is as wide as all its columns, and <code>min-height: min-content</code> and its relatives work on flex and grid containers.</li>
     <li>Preloads: style sheets preloaded by a <code>Link</code> response header, and preloaded web fonts, are used from the first frame, so pages no longer flash their fallback font.</li>
     <li>Geolocation: a site that asks for your location shows a prompt (Allow / Block) under the address bar, remembered per site and reset from the site panel or Settings; the location comes from Windows' location service.</li>
     <li>Updates: a preview that has downloaded an update replaces it with a newer release when one appears, checks again right after it updates, and keeps checking while the window stays open.</li>
