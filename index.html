@@ -292,11 +292,11 @@
 
   <h3>Recent work</h3>
   <ul>
+    <li>Forms and inline layout: image buttons (<code>&lt;input type="image"&gt;</code>, common as search and submit buttons) show their picture at its size instead of their alt text. Buttons and icons in headers and footers line up with the text beside them, the first line beside a float starts where it should, and inline elements report the sizes scripts expect.</li>
     <li>Layout: text cut off by <code>-webkit-line-clamp</code> still has its size and position for scripts, as a page reads it, and a link or span that starts at a line break no longer reports an empty box at the end of the line above. Links and paths such as <code>bsky.app/name</code> wrap as one word. A hidden label placed between an icon and a headline stays on the icon's line, and a logo aligned to the bottom of its line no longer pushes the text beside it up.</li>
     <li>Fonts: a page that asks for a face by its full name, such as <code>Segoe UI Semibold</code>, <code>Arial Black</code> or <code>Arial Narrow</code>, gets that family at that weight or width instead of a serif fallback, and fonts named for other systems (<code>-apple-system</code>, <code>ui-serif</code>) fall through to the page's next choice. Fonts that keep their kerning in the older <code>kern</code> table, such as Tahoma, Malgun Gothic and Microsoft YaHei, are kerned. Setting one font feature keeps the font's other default features, <code>letter-spacing</code> turns the optional ligatures off, and a web font drawn in bold from its regular face thickens its letters without spacing the text out.</li>
     <li>Scrolling: a sticky or fixed header inside a fixed dialog, such as a cookie or consent banner, or under a clipped backdrop filter, no longer trails behind or repaints the page at every scroll position.</li>
     <li>Video: subtitles and captions are drawn over the picture, placed and styled as the WebVTT file says, including its <code>STYLE</code> blocks and regions.</li>
-    <li>Text: spaces at the end of a line hang past it instead of pushing the line's alignment, <code>&lt;wbr&gt;</code> lets long words and addresses wrap, and <code>white-space: break-spaces</code> and <code>word-break: break-all</code> follow the line breaking rules more closely.</li>
   </ul>
 </section>
 
