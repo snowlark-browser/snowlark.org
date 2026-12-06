@@ -12,13 +12,20 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f7f8fa; --panel: #ffffff; --fg: #14161a; --muted: #5b6270; --line: #e2e5ea;
-    --accent: #2f6fdf; --bar: #2f6fdf; --bar-ref: #b8c0cc;
+    --bg: #f4f6fa; --panel: #ffffff; --panel-2: #eef1f6; --fg: #12151b; --muted: #576071; --line: #dce1ea;
+    --accent: #2f6fdf; --accent-2: #17a9cf; --bar: #2f6fdf; --bar-ref: #b8c0cc;
+    --glow: #2f6fdf; --glow-core: #9cc4ff; --glow-tail: color-mix(in srgb, #17a9cf 55%, transparent);
+    --tint: color-mix(in srgb, var(--accent) 10%, transparent);
+    --btn: #2f6fdf; --btn-ring: #1d4fae;
+    --radius: 16px; --ring: 2px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0e1013; --panel: #161a20; --fg: #eef1f5; --muted: #9aa3b2; --line: #262c35;
-      --accent: #6ea0ff; --bar: #6ea0ff; --bar-ref: #3a424f;
+      --bg: #0a0c10; --panel: #11151c; --panel-2: #171c25; --fg: #eef1f6; --muted: #97a1b2; --line: #232a35;
+      --accent: #78a5ff; --accent-2: #5cdcff; --bar: #78a5ff; --bar-ref: #3a424f;
+      --glow: #8fb6ff; --glow-core: #ffffff; --glow-tail: color-mix(in srgb, #5cdcff 50%, transparent);
+      --tint: color-mix(in srgb, var(--accent) 14%, transparent);
+      --btn: #3d74e8; --btn-ring: #2a55b8;
     }
   }
   * { box-sizing: border-box; }
@@ -27,75 +34,155 @@
     margin: 0; background: var(--bg); color: var(--fg);
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  a { color: var(--accent); }
-  .wrap { max-width: 56rem; margin: 0 auto; padding: 0 16px; }
-  header { padding: 72px 0 40px; text-align: center; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -0.02em; margin: 0 0 0.2em; }
-  .lead { color: var(--muted); font-size: 1.2rem; margin: 0 auto; max-width: 36rem; }
-  .links { margin-top: 1.5em; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .button {
-    display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;
-    border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  /* A soft light behind the top of the page. */
+  body::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 44rem; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40rem 22rem at 50% 0, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+      radial-gradient(28rem 16rem at 78% 12%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%);
   }
-  .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 20px; }
+  header { padding: 80px 0 48px; text-align: center; }
+  h1 { font-size: clamp(2.75rem, 9vw, 4.5rem); letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 0.25em; }
+  .lead { color: var(--muted); font-size: 1.25rem; margin: 0 auto; max-width: 36rem; }
+  .links { margin: 2em 0 1.2em; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .button {
+    display: inline-block; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600;
+    border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .button:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+  .button.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
+  .button.primary:hover { background: color-mix(in srgb, var(--btn) 88%, #000); }
   nav.toc { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 2em; font-size: 0.95rem; }
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.6rem; margin: 0 0 0.6em; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.75rem; letter-spacing: -0.015em; margin: 0 0 0.6em; }
   h3 { font-size: 1.1rem; margin: 1.6em 0 0.4em; }
   p { margin: 0.6em 0; }
   .muted { color: var(--muted); }
   .small { font-size: 0.9rem; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 16px; margin-top: 1em; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .big { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px; margin-top: 1.2em; }
+  .big { font-size: 2.6rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin: 0.15em 0; }
   .bars { margin-top: 0.8em; }
-  .bar-row { display: grid; grid-template-columns: 9rem 1fr 3.5rem; gap: 10px; align-items: center; margin: 8px 0; }
-  .bar-track { background: transparent; height: 14px; border-radius: 7px; overflow: hidden; }
-  .bar { height: 100%; border-radius: 7px; background: var(--bar); }
+  .bar-row { display: grid; grid-template-columns: 9rem 1fr 3.5rem; gap: 12px; align-items: center; margin: 10px 0; }
+  .bar-track { background: var(--panel-2); height: 14px; border-radius: 7px; overflow: hidden; }
+  .bar { height: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--bar), var(--accent-2)); }
   .bar.ref { background: var(--bar-ref); }
-  .bar-val { text-align: right; font-variant-numeric: tabular-nums; }
-  table { width: 100%; border-collapse: collapse; margin-top: 0.8em; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .bar-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  table {
+    width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0.8em; font-size: 0.95rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+  tbody tr:last-child td { border-bottom: 0; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   ul { padding-left: 1.2em; }
   li { margin: 0.35em 0; }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 1em 0; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 0.95rem; }
+  li::marker { color: var(--accent); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 1.2em 0; }
+  .step {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+    font-weight: 600; font-size: 0.95rem;
+  }
   .arrow { color: var(--muted); }
   code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 20px; margin-top: 1em; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 24px; margin-top: 1.2em; }
   .shots figure { margin: 0; }
-  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
-  .shots figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  .shots img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .shots a:hover img { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); transform: translateY(-2px); }
+  .shots figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
   @media (max-width: 30rem) { .shots { grid-template-columns: 1fr; } }
-  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); text-align: center; }
+  footer { padding: 48px 0 64px; border-top: 1px solid var(--line); text-align: center; }
   footer nav { display: flex; gap: 8px 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 1em; }
   @media (max-width: 30rem) { .bar-row { grid-template-columns: 6.5rem 1fr 3rem; } }
 
   /* A slim bar that stays at the top: the name, the sections and the download, wherever the reader is. */
   .topbar {
-    position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
   }
   .topbar .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); text-decoration: none; }
   .topbar nav { display: flex; gap: 18px; margin-left: auto; font-size: 0.95rem; }
   .topbar nav a { color: var(--muted); text-decoration: none; }
   .topbar nav a:hover { color: var(--fg); }
-  .topbar .button { padding: 6px 14px; font-size: 0.92rem; }
+  .topbar .button { padding: 6px 14px; font-size: 0.92rem; border-radius: 8px; }
   @media (max-width: 44rem) { .topbar nav { display: none; } .topbar .button { margin-left: auto; } }
   section[id], header[id] { scroll-margin-top: 64px; }
 
-  header .mark { display: block; margin: 0 auto 8px; }
-  .note { display: inline-block; margin-top: 1.2em; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
-          background: var(--panel); font-size: 0.9rem; color: var(--muted); }
-  .card h3 { margin: 0 0 0.3em; font-size: 1.05rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  header .mark { display: block; margin: 0 auto 12px; filter: drop-shadow(0 6px 24px color-mix(in srgb, var(--accent) 35%, transparent)); }
+  .note {
+    display: inline-block; margin-top: 1.4em; padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+    border-radius: 10px; background: var(--tint); font-size: 0.9rem; color: var(--muted);
+  }
   ol.steps { padding-left: 1.4em; }
   ol.steps li { margin: 0.5em 0; }
+  ol.steps li::marker { font-weight: 700; }
+
+  /* Cards: a thin ring with a light that travels around it.
+     The card's own background is the ring; ::after is the panel laid over it, inset by the ring's width;
+     ::before is the light, a blurred head moving along the card's rounded outline between the two.
+     The card clips both to its rounded corners. */
+  .card {
+    position: relative; isolation: isolate; overflow: hidden;
+    border-radius: var(--radius); padding: 20px 22px;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 55%, var(--line)), var(--line) 40%);
+    transition: background-color 0.3s;
+  }
+  .card::after {
+    content: ""; position: absolute; inset: var(--ring); z-index: -1;
+    border-radius: calc(var(--radius) - var(--ring)); background: var(--panel);
+  }
+  .card h3 { margin: 0 0 0.35em; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .card ul { margin: 0; padding-left: 1.1em; font-size: 0.95rem; color: var(--muted); }
+  .card li strong { color: var(--fg); }
+  .roadmap { align-items: start; }
+
+  @keyframes trail { to { offset-distance: 100%; } }
+  @supports (offset-path: xywh(0 0 100% 100% round 1px)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .card::before {
+        content: ""; position: absolute; z-index: -1; width: 11rem; aspect-ratio: 2 / 1;
+        background: radial-gradient(100% 100% at right, var(--glow-core), var(--glow) 18%, var(--glow-tail) 34%, transparent 50%);
+        offset-path: xywh(0 0 100% 100% round var(--radius));
+        offset-anchor: 100% 50%;
+        animation: trail var(--trail-time, 8s) linear infinite;
+        animation-delay: var(--trail-delay, 0s);
+      }
+      .cards > .card:nth-child(3n + 2) { --trail-delay: -2.7s; --trail-time: 9s; }
+      .cards > .card:nth-child(3n + 3) { --trail-delay: -5.3s; --trail-time: 10s; }
+      .cards > .card:nth-child(n + 4) { --trail-delay: -4.1s; }
+
+      /* The download buttons in the header carry a light of their own. */
+      .links .button.primary {
+        position: relative; isolation: isolate; overflow: hidden; border: 0; padding: 12px 21px;
+        background: var(--btn-ring);
+      }
+      .links .button.primary::after {
+        content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: 8px; background: var(--btn);
+        transition: background-color 0.2s;
+      }
+      .links .button.primary:hover::after { background: color-mix(in srgb, var(--btn) 88%, #000); }
+      .links .button.primary::before {
+        content: ""; position: absolute; z-index: -1; width: 6rem; aspect-ratio: 2 / 1;
+        background: radial-gradient(100% 100% at right, #fff, transparent 50%);
+        offset-path: xywh(0 0 100% 100% round 10px);
+        offset-anchor: 100% 50%;
+        animation: trail 5s linear infinite;
+      }
+      .links .button.primary + .button.primary::before { animation-delay: -2.5s; }
+    }
+  }
 
   /* Keyboard users see where they are. */
   a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .links .button:focus-visible { border-radius: 10px; }
   .skip { position: absolute; left: -999px; top: 8px; }
   .skip:focus { left: 16px; z-index: 20; background: var(--panel); padding: 8px 12px; border-radius: 6px; }
 </style>
@@ -207,20 +294,26 @@
   <h2>Roadmap</h2>
   <p class="muted">What is being built now, and what comes next. Popular websites that break come first; after them, the areas where the most Web Platform Tests still fail.</p>
 
+  <div class="cards roadmap">
+  <div class="card">
   <h3>In progress and up next</h3>
   <ul>
     <li><strong>Fixes for popular websites,</strong> ranked by how many sites each problem breaks: text and font widths, line breaking and positioned boxes now, then block and inline layout and animations.</li>
     <li><strong>Service workers, next stage:</strong> a service worker answering its pages' requests, for sites that work offline, installable web apps and faster repeat visits, and messages between pages and their service worker. Registration, installing, updating and the Cache API are in already.</li>
     <li><strong>Fixes for things you notice while browsing:</strong> dragging selected text, within a page and out of it to other programs.</li>
   </ul>
+  </div>
 
+  <div class="card">
   <h3>Next</h3>
   <ul>
     <li><strong>WebRTC:</strong> video calls in the browser.</li>
     <li><strong>Linux:</strong> drags out of the window, and updates.</li>
     <li><strong>The Web Platform Test areas where most tests still fail:</strong> CSS Values, CSS Masking, CSS Grid, CSS Sizing and Fetch.</li>
   </ul>
+  </div>
 
+  <div class="card">
   <h3>Later</h3>
   <ul>
     <li><strong>Embedding:</strong> the engine offered to other applications as a library, a web view they can place in a window of their own. The browser comes first: embedding is added only where it costs the browser and its users nothing.</li>
@@ -228,6 +321,8 @@
     <li><strong>Password manager, next stage:</strong> importing passwords exported from other browsers.</li>
     <li><strong>WebGPU,</strong> after WebGL.</li>
   </ul>
+  </div>
+  </div>
 </section>
 
 <section id="progress">
