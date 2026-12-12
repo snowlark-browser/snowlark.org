@@ -419,7 +419,7 @@
       <tr><td>Layout</td><td>Block, inline, table, positioned layout and text are our own; flex and grid use Taffy. Each layout produces an immutable fragment tree, so unchanged parts are reused.</td></tr>
       <tr><td>Paint and compositing</td><td>Display lists drawn on a raster thread per tab, in tiles, composited on the GPU at the display's refresh rate: with Direct2D on Windows, with Skia on Linux.</td></tr>
       <tr><td>Network</td><td>HTTP/1.1 and HTTP/2 over TLS, cookies, cache, HSTS, Content Security Policy and mixed-content blocking.</td></tr>
-      <tr><td>Process isolation</td><td>Each tab's page runs in a renderer process of its own; the browser and its pages talk in plain-data messages.</td></tr>
+      <tr><td>Process isolation</td><td>Each tab's page runs in a renderer process of its own, in a sandbox on Windows and Linux; the browser and its pages talk in plain-data messages.</td></tr>
       <tr><td>Storage and media</td><td>IndexedDB, Web Audio and video, each in its own component.</td></tr>
     </tbody>
   </table>
